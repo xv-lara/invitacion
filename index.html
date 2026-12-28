@@ -516,7 +516,7 @@ dialog.gift-modal::backdrop{background:#12305166;backdrop-filter:blur(3px)}
     <li>
       <div>Y si preferís hacerme un mimo de otra forma, por las dudas te dejo mi alias:</div>
       <div class="gift-alias-row">
-        <span class="gift-alias" id="gift-alias-text">xv.lara</span>
+        <span class="gift-alias" id="gift-alias-text">LARI.SUARES</span>
         <button type="button" class="gift-copy" id="gift-copy-btn">Copiar alias</button>
       </div>
     </li>
@@ -782,11 +782,11 @@ if (giftModal) {
   get('gift-copy-btn')?.addEventListener('click', async () => {
     const btn = get('gift-copy-btn');
     try {
-      await navigator.clipboard.writeText('xv.lara');
+      await navigator.clipboard.writeText('LARI.SUARES');
       btn.textContent = '¡Copiado!';
       setTimeout(() => { btn.textContent = 'Copiar alias'; }, 1800);
     } catch {
-      btn.textContent = 'xv.lara';
+      btn.textContent = 'LARI.SUARES';
     }
   });
 }
