@@ -228,6 +228,19 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
   .farewell .signature{margin:0 0 12px;font-size:clamp(2.65rem,6cqw,4.3rem)}
   .farewell p:last-child{margin:0 auto;max-width:38ch;font-size:clamp(1rem,1.8cqw,1.18rem)}
 }
+@media (max-width:719px){
+  .cover{display:flex;flex-direction:column;align-items:center}
+  .cover .invited{order:1}
+  .cover .overline{order:2}
+  .cover .signature{order:3;margin:10px 0 14px}
+  .cover .portrait{order:4;margin:0 auto 24px}
+  .cover .when{order:5;width:100%;margin:6px auto 26px}
+  .cover .left-title{order:6;margin:0 0 14px}
+  .cover .timer-wrap{order:7;margin-top:8px}
+  .cover #song-area{order:8;width:100%}
+  .cover .swoosh{order:9}
+  .page-bloom.farewell-br{display:none}
+}
 
 </style>
 </head>
