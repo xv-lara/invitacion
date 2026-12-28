@@ -241,6 +241,19 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
   .cover .swoosh{order:9}
   .page-bloom.farewell-br{display:none}
 }
+.gift-btn{background:transparent;color:#173d63;font:inherit;cursor:pointer;margin:18px auto 6px;transition:background .2s,color .2s}
+.gift-btn:hover{background:#173d63;color:#f4fbff}
+dialog.gift-modal{width:min(92vw,460px);padding:clamp(22px,5vw,32px);background:linear-gradient(180deg,#f8fcff 0%,#e7f3fc 100%);color:#173756;border:1px solid #789eba;border-radius:20px;box-shadow:0 20px 55px #17395a38;text-align:center}
+dialog.gift-modal::backdrop{background:#12305166;backdrop-filter:blur(3px)}
+.gift-modal-title{margin:0 0 14px;font:400 clamp(2.1rem,8vw,2.7rem)/1.15 var(--script);color:#123051}
+.gift-modal-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;text-align:left;font-size:clamp(.98rem,3.6vw,1.1rem);line-height:1.45;color:#214564}
+.gift-modal-list li{padding:10px 14px;background:#ffffffb8;border:1px solid #b8d6eb;border-radius:12px}
+.gift-modal-list strong{color:#123051;font-weight:600}
+.gift-alias-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.gift-alias{font-weight:600;letter-spacing:.03em;color:#123051;background:#dff0fc;padding:3px 10px;border-radius:8px;border:1px solid #9fc4df}
+.gift-copy{background:#173d63;color:#f4fbff;border:1px solid #173d63;border-radius:999px;padding:4px 12px;font-size:.86rem;cursor:pointer}
+.gift-copy:hover{background:#245680}
+.gift-modal-close{margin-top:18px;padding:8px 24px;min-height:38px;font-size:.95rem;cursor:pointer}
 
 </style>
 </head>
@@ -432,6 +445,7 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
     <h2 class="heading">Regalos</h2>
     <span class="icon drawing gift-box" aria-hidden="true"><i></i></span>
     <p id="gifts" class="note" hidden=""></p>
+    <button type="button" id="gift-ideas-btn" class="pill gift-btn">Ver ideas</button>
     <span class="gift-heart" aria-hidden="true">♡</span>
   </section>
   <section class="panel rsvp-block" id="attendance" hidden="" aria-label="Asistencia">
@@ -469,6 +483,23 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
   <button class="utility" id="edit" type="button">Editar datos</button>
   <button class="utility" id="download" type="button">Descargar copia</button>
 </footer>
+<dialog id="gift-modal" class="gift-modal" aria-labelledby="gift-modal-title">
+  <h3 id="gift-modal-title" class="gift-modal-title">Algunas ideas</h3>
+  <ul class="gift-modal-list">
+    <li><strong>Mis colores favoritos para vestirme:</strong> negro, blanco, azules, celeste, rojo, verde y grises.</li>
+    <li><strong>Mis talles:</strong> pantalón <strong>38</strong> · remera <strong>1 o 2</strong>.</li>
+    <li><strong>Lo que más me gusta usar:</strong> perfumes, tops y pantalones sueltos.</li>
+    <li><strong>Dato extra:</strong> ¡soy re fan de <strong>Enzo Fernández</strong>!</li>
+    <li>
+      <div>Y si preferís hacerme un mimo de otra forma, por las dudas te dejo mi alias:</div>
+      <div class="gift-alias-row">
+        <span class="gift-alias" id="gift-alias-text">xv.lara</span>
+        <button type="button" class="gift-copy" id="gift-copy-btn">Copiar alias</button>
+      </div>
+    </li>
+  </ul>
+  <button type="button" class="utility gift-modal-close" id="gift-modal-close">Cerrar</button>
+</dialog>
 <dialog id="editor" aria-labelledby="editor-title">
   <div class="editor-head"><h2 id="editor-title">Editar invitación</h2><button class="utility" id="close" type="button">Cerrar</button></div>
   <form id="event-form">
@@ -493,7 +524,7 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
     <p id="status" role="status"></p>
   </form>
 </dialog>
-<script type="application/json" id="event-data">{"name":"Lara","date":"2027-01-16","time":"21:30","offset":"-03:00","venue":"Finca Don Soria","address":"","map":"https://maps.app.goo.gl/zpdGVxoL5gRD65Fu6","dress":"Formal","rsvp":"https://forms.gle/MYjtFEaktmcTincn6","rsvpAlt":"","song":"cancion.m4a","message":"Bajo un cielo vestido de estrellas y con el corazón lleno de sueños, comienza la noche en la que dejo atrás una etapa para abrirle las puertas a todo lo que está por venir.","gifts":"¡Su compañía es lo más importante para mí! Pero si desean pueden hacerme un obsequio.","rsvpNote":"Confirma tu asistencia","closing":"¡Te espero para compartir y disfrutar juntos este día tan especial!","settingsVersion":1,"guest":true}</script>
+<script type="application/json" id="event-data">{"name":"Lara","date":"2027-01-16","time":"21:30","offset":"-03:00","venue":"Finca Don Soria","address":"","map":"https://maps.app.goo.gl/zpdGVxoL5gRD65Fu6","dress":"Formal","rsvp":"https://forms.gle/MYjtFEaktmcTincn6","rsvpAlt":"","song":"cancion.m4a","message":"Bajo un cielo vestido de estrellas y con el corazón lleno de sueños, comienza la noche en la que dejo atrás una etapa para abrirle las puertas a todo lo que está por venir.","gifts":"Compartir esta noche tan especial con vos es, sin duda, el regalo más lindo.\nPero si además deseas tener un detalle conmigo y no sabes qué podría gustarme, te comparto algunas ideas que pueden servirte de inspiración.\n¡Lo más importante es que seas parte de este momento tan especial!","rsvpNote":"Confirma tu asistencia","closing":"¡Te espero para compartir y disfrutar juntos este día tan especial!","settingsVersion":1,"guest":true}</script>
 <script>
 const get = (id) => document.getElementById(id);
 const storageKey = 'mis-xv-celeste-marino-v1';
@@ -720,4 +751,20 @@ if (!initial.guest) {
   });
 }
 render();
+const giftModal = get('gift-modal');
+if (giftModal) {
+  get('gift-ideas-btn')?.addEventListener('click', () => giftModal.showModal());
+  get('gift-modal-close')?.addEventListener('click', () => giftModal.close());
+  giftModal.addEventListener('click', (e) => { if (e.target === giftModal) giftModal.close(); });
+  get('gift-copy-btn')?.addEventListener('click', async () => {
+    const btn = get('gift-copy-btn');
+    try {
+      await navigator.clipboard.writeText('xv.lara');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar alias'; }, 1800);
+    } catch {
+      btn.textContent = 'xv.lara';
+    }
+  });
+}
 </script></body></html>
