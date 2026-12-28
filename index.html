@@ -241,13 +241,19 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
   .cover .swoosh{order:9}
   .page-bloom.farewell-br{display:none}
 }
-.gift-btn{background:transparent;color:#173d63;font:inherit;cursor:pointer;margin:18px auto 6px;transition:background .2s,color .2s}
-.gift-btn:hover{background:#173d63;color:#f4fbff}
+.pill,.confirm-links a{color:#173d63;border:1px solid #457296;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:.3em 1.8em;font-size:clamp(.9rem,3.8cqw,1.2rem);text-decoration:none;background:transparent;transition:background .2s,color .2s}
+.pill:hover,.confirm-links a:hover{background:#173d63;color:#f4fbff}
+.confirm-links{margin-top:18px}
+.gift-btn{font:inherit;cursor:pointer;margin:18px auto 6px}
 dialog.gift-modal{width:min(92vw,460px);padding:clamp(22px,5vw,32px);background:linear-gradient(180deg,#f8fcff 0%,#e7f3fc 100%);color:#173756;border:1px solid #789eba;border-radius:20px;box-shadow:0 20px 55px #17395a38;text-align:center}
 dialog.gift-modal::backdrop{background:#12305166;backdrop-filter:blur(3px)}
+.gift-modal-icon{font-size:clamp(2.2rem,9vw,2.8rem);margin:0 auto 6px;color:#305d85}
 .gift-modal-title{margin:0 0 14px;font:400 clamp(2.1rem,8vw,2.7rem)/1.15 var(--script);color:#123051}
-.gift-modal-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;text-align:left;font-size:clamp(.98rem,3.6vw,1.1rem);line-height:1.45;color:#214564}
-.gift-modal-list li{padding:10px 14px;background:#ffffffb8;border:1px solid #b8d6eb;border-radius:12px}
+.gift-modal-list{list-style:none;margin:0;padding:14px 16px;background:#ffffffcc;border:1px solid #b8d6eb;border-radius:16px;box-shadow:0 6px 18px #29598512;display:grid;gap:0;text-align:left;font-size:clamp(.98rem,3.6vw,1.1rem);line-height:1.45;color:#214564}
+.gift-modal-list li{padding:10px 0}
+.gift-modal-list li+li{border-top:1px solid #d5e7f5}
+.gift-modal-list li:first-child{padding-top:2px}
+.gift-modal-list li:last-child{padding-bottom:2px}
 .gift-modal-list strong{color:#123051;font-weight:600}
 .gift-alias-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .gift-alias{font-weight:600;letter-spacing:.03em;color:#123051;background:#dff0fc;padding:3px 10px;border-radius:8px;border:1px solid #9fc4df}
@@ -484,6 +490,7 @@ dialog.gift-modal::backdrop{background:#12305166;backdrop-filter:blur(3px)}
   <button class="utility" id="download" type="button">Descargar copia</button>
 </footer>
 <dialog id="gift-modal" class="gift-modal" aria-labelledby="gift-modal-title">
+  <span class="icon drawing gift-box gift-modal-icon" aria-hidden="true"><i></i></span>
   <h3 id="gift-modal-title" class="gift-modal-title">Algunas ideas</h3>
   <ul class="gift-modal-list">
     <li><strong>Mis colores favoritos para vestirme:</strong> negro, blanco, azules, celeste, rojo, verde y grises.</li>
